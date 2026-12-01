@@ -15,11 +15,17 @@ ENTRY = (
 )
 
 
-def main() -> None:
-    out_dir = "/output"
+def write_entry(out_dir: str = "/output") -> str:
+    """Write ENTRY to <out_dir>/entry.txt and return the path written."""
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
+    return path
+
+
+def main() -> None:
+    write_entry()
 
 
 if __name__ == "__main__":
